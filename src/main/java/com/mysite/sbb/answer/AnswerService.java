@@ -4,6 +4,10 @@ import com.mysite.sbb.DataNotFoundException;
 import com.mysite.sbb.question.Question;
 import com.mysite.sbb.user.SiteUser;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -49,4 +53,16 @@ public class AnswerService {
         this.answerRepository.save(answer);
     }
 
+    // 페이징 조회 메서드
+    public Page<Answer> getList(Question question, int page, String sort) {
+        Pageable pageable;
+
+        if (sort.equals("newest")) {
+            pageable = PageRequest.of(page, 5, Sort.by(Sort.Order.desc("createDate")));
+        } else {
+            pageable = PageRequest.of(page, 5, Sort.by(Sort.Order.desc("voter")));
+        }
+
+        return this.answerRepository.findByQuestion(question, pageable);
+    }
 }
