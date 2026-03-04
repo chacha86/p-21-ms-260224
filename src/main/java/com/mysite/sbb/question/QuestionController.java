@@ -3,6 +3,7 @@ package com.mysite.sbb.question;
 import com.mysite.sbb.answer.Answer;
 import com.mysite.sbb.answer.AnswerForm;
 import com.mysite.sbb.answer.AnswerService;
+import com.mysite.sbb.comment.CommentForm;
 import com.mysite.sbb.user.SiteUser;
 import com.mysite.sbb.user.UserService;
 import jakarta.validation.Valid;
@@ -29,11 +30,13 @@ public class QuestionController {
 
     @GetMapping("/list")
     public String list(Model model, @RequestParam(value="page", defaultValue="0") int page,
-                       @RequestParam(value = "kw", defaultValue = "") String kw) {
+                       @RequestParam(value = "kw", defaultValue = "") String kw,
+                       @RequestParam(value = "category", defaultValue = "1") Integer categoryId) {
 
-        Page<Question> paging = this.questionService.getList(page, kw);
+        Page<Question> paging = this.questionService.getList(page, kw, categoryId);
         model.addAttribute("paging", paging);
         model.addAttribute("kw", kw);
+        model.addAttribute("categoryId", categoryId);
 
         return "question_list";
     }
@@ -68,9 +71,9 @@ public class QuestionController {
         }
 
         SiteUser siteUser = this.userService.getUser(principal.getName());
-        this.questionService.create(questionForm.getSubject(), questionForm.getContent(), siteUser);
+        this.questionService.create(questionForm.getSubject(), questionForm.getContent(), siteUser, questionForm.getCategoryId());
 
-        return "redirect:/question/list"; // 질문 저장후 질문 목록으로 이동
+        return "redirect:/question/list";
     }
 
     @PreAuthorize("isAuthenticated()")
