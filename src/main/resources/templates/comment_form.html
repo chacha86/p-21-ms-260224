@@ -1,0 +1,12 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<html layout:decorate="~{layout}">
+<div layout:fragment="content" class="container my-3">
+    <h5 class="my-3 border-bottom pb-2">댓글 수정</h5>
+    <form th:action="@{/comment/modify/__${commentForm.id}__}" th:object="${commentForm}" method="post">
+        <div th:replace="~{form_errors :: formErrorsFragment}"></div>
+        <textarea th:field="*{content}" class="form-control" rows="5"></textarea>
+        <input type="submit" value="저장" class="btn btn-primary my-2">
+    </form>
+</div>
+</html>

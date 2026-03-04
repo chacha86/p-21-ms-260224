@@ -44,9 +44,12 @@ public class QuestionController {
                          @RequestParam(value = "sort", defaultValue = "newest") String sort) {
         Question question = this.questionService.getQuestion(id);
         Page<Answer> answerPaging = this.answerService.getList(question, page, sort);
+
+        model.addAttribute("commentForm", new CommentForm());
         model.addAttribute("question", question);
         model.addAttribute("answerPaging", answerPaging);
         model.addAttribute("sort", sort);
+
         return "question_detail";
     }
 
