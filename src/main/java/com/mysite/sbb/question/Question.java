@@ -44,4 +44,6 @@ public class Question {
 
     @ManyToOne
     private Category category;
+
+    private int viewCount = 0;
 }
