@@ -12,6 +12,15 @@
             </div>
         </div>
     </div>
+    <!-- 정렬 버튼 -->
+    <div class="my-2">
+        <a href="javascript:void(0)" id="sort_recent" class="btn btn-sm"
+           th:classappend="${sort == 'recent'} ? 'btn-secondary' : 'btn-outline-secondary'">최신순</a>
+        <a href="javascript:void(0)" id="sort_answer" class="btn btn-sm"
+           th:classappend="${sort == 'answer'} ? 'btn-secondary' : 'btn-outline-secondary'">최근 답변순</a>
+        <a href="javascript:void(0)" id="sort_comment" class="btn btn-sm"
+           th:classappend="${sort == 'comment'} ? 'btn-secondary' : 'btn-outline-secondary'">최근 댓글순</a>
+    </div>
     <table class="table">
         <thead class="table-dark">
         <tr class="text-center">
@@ -60,6 +69,8 @@
     <form th:action="@{/question/list}" method="get" id="searchForm">
         <input type="hidden" id="kw" name="kw" th:value="${kw}">
         <input type="hidden" id="page" name="page" th:value="${paging.number}">
+        <input type="hidden" id="sort" name="sort" th:value="${sort}">
+        <input type="hidden" id="category" name="category" th:value="${categoryId}">
     </form>
 </div>
 <script layout:fragment="script" type='text/javascript'>
@@ -74,6 +85,26 @@
     btn_search.addEventListener('click', function() {
         document.getElementById('kw').value = document.getElementById('search_kw').value;
         document.getElementById('page').value = 0;  // 검색버튼을 클릭할 경우 0페이지부터 조회한다.
+        document.getElementById('searchForm').submit();
+    });
+    const sort_recent = document.getElementById("sort_recent");
+    sort_recent.addEventListener('click', function() {
+        document.getElementById('sort').value = 'recent';
+        document.getElementById('page').value = 0;
+        document.getElementById('searchForm').submit();
+    });
+
+    const sort_answer = document.getElementById("sort_answer");
+    sort_answer.addEventListener('click', function() {
+        document.getElementById('sort').value = 'answer';
+        document.getElementById('page').value = 0;
+        document.getElementById('searchForm').submit();
+    });
+
+    const sort_comment = document.getElementById("sort_comment");
+    sort_comment.addEventListener('click', function() {
+        document.getElementById('sort').value = 'comment';
+        document.getElementById('page').value = 0;
         document.getElementById('searchForm').submit();
     });
 </script>

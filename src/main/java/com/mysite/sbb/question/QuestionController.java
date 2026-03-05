@@ -31,12 +31,14 @@ public class QuestionController {
     @GetMapping("/list")
     public String list(Model model, @RequestParam(value="page", defaultValue="0") int page,
                        @RequestParam(value = "kw", defaultValue = "") String kw,
-                       @RequestParam(value = "category", defaultValue = "1") Integer categoryId) {
+                       @RequestParam(value = "category", defaultValue = "1") Integer categoryId,
+                       @RequestParam(value = "sort", defaultValue = "recent") String sort) {
 
-        Page<Question> paging = this.questionService.getList(page, kw, categoryId);
+        Page<Question> paging = this.questionService.getList(page, kw, categoryId, sort);
         model.addAttribute("paging", paging);
         model.addAttribute("kw", kw);
         model.addAttribute("categoryId", categoryId);
+        model.addAttribute("sort", sort);
 
         return "question_list";
     }

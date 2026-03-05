@@ -46,4 +46,36 @@ public interface QuestionRepository extends JpaRepository<Question, Integer> {
             + "   or u2.username like %:kw%) "
             + "   and q.category.id = :categoryId ")
     Page<Question> findAllByKeyword(@Param("kw") String kw, @Param("categoryId") Integer categoryId, Pageable pageable);
+
+    @Query("select q from Question q "
+            + "where q.id in ("
+            + "   select distinct q2.id from Question q2 "
+            + "   left outer join SiteUser u1 on q2.author=u1 "
+            + "   left outer join Answer a on a.question=q2 "
+            + "   left outer join SiteUser u2 on a.author=u2 "
+            + "   where "
+            + "   (q2.subject like %:kw% "
+            + "   or q2.content like %:kw% "
+            + "   or u1.username like %:kw% "
+            + "   or a.content like %:kw% "
+            + "   or u2.username like %:kw%) "
+            + "   and q2.category.id = :categoryId) "
+            + "order by (select max(a2.createDate) from Answer a2 where a2.question=q) desc nulls last")
+    Page<Question> findAllByKeywordOrderByRecentAnswer(@Param("kw") String kw, @Param("categoryId") Integer categoryId, Pageable pageable);
+
+    @Query("select q from Question q "
+            + "where q.id in ("
+            + "   select distinct q2.id from Question q2 "
+            + "   left outer join SiteUser u1 on q2.author=u1 "
+            + "   left outer join Answer a on a.question=q2 "
+            + "   left outer join SiteUser u2 on a.author=u2 "
+            + "   where "
+            + "   (q2.subject like %:kw% "
+            + "   or q2.content like %:kw% "
+            + "   or u1.username like %:kw% "
+            + "   or a.content like %:kw% "
+            + "   or u2.username like %:kw%) "
+            + "   and q2.category.id = :categoryId) "
+            + "order by (select max(c.createDate) from Comment c where c.question=q) desc nulls last")
+    Page<Question> findAllByKeywordOrderByRecentComment(@Param("kw") String kw, @Param("categoryId") Integer categoryId, Pageable pageable);
 }

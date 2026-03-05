@@ -42,12 +42,18 @@ public class QuestionService {
         };
     }
 
-    public Page<Question> getList(int page, String kw, Integer categoryId) {
+    public Page<Question> getList(int page, String kw, Integer categoryId, String sort) {
         List<Sort.Order> sorts = new ArrayList<>();
         sorts.add(Sort.Order.desc("createDate"));
         Pageable pageable = PageRequest.of(page, 10, Sort.by(sorts));
 
-        return this.questionRepository.findAllByKeyword(kw, categoryId, pageable);
+        if (sort.equals("answer")) {
+            return this.questionRepository.findAllByKeywordOrderByRecentAnswer(kw, categoryId, pageable);
+        } else if (sort.equals("comment")) {
+            return this.questionRepository.findAllByKeywordOrderByRecentComment(kw, categoryId, pageable);
+        } else {
+            return this.questionRepository.findAllByKeyword(kw, categoryId, pageable);
+        }
     }
 
     public Question getQuestion(Integer id) {
