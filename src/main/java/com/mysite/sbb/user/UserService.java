@@ -1,12 +1,17 @@
 package com.mysite.sbb.user;
 
 import com.mysite.sbb.DataNotFoundException;
+import com.mysite.sbb.answer.AnswerRepository;
+import com.mysite.sbb.comment.CommentRepository;
+import com.mysite.sbb.question.QuestionRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -17,6 +22,9 @@ public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JavaMailSender javaMailSender;
+    private final QuestionRepository questionRepository;
+    private final AnswerRepository answerRepository;
+    private final CommentRepository commentRepository;
 
     public SiteUser create(String username, String email, String password) {
         SiteUser user = new SiteUser();
@@ -72,5 +80,15 @@ public class UserService {
         }
         user.setPassword(passwordEncoder.encode(newPassword));
         this.userRepository.save(user);
+    }
+
+    public Map<String, Object> getProfile(String username) {
+        SiteUser user = getUser(username);
+        Map<String, Object> profile = new HashMap<>();
+        profile.put("user", user);
+        profile.put("questionList", questionRepository.findByAuthor(user));
+        profile.put("answerList", answerRepository.findByAuthor(user));
+        profile.put("commentList", commentRepository.findByAuthor(user));
+        return profile;
     }
 }

@@ -1,0 +1,42 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<html layout:decorate="~{layout}">
+<div layout:fragment="content" class="container my-3">
+    <h5 class="my-3 border-bottom pb-2">프로필</h5>
+
+    <!-- 기본 정보 -->
+    <div class="card my-3">
+        <div class="card-body">
+            <p><strong>아이디:</strong> <span th:text="${user.username}"></span></p>
+            <p><strong>이메일:</strong> <span th:text="${user.email}"></span></p>
+        </div>
+    </div>
+
+    <!-- 작성한 질문 -->
+    <h6 class="border-bottom pb-2">작성한 질문 (<span th:text="${#lists.size(questionList)}"></span>)</h6>
+    <ul class="list-group mb-3">
+        <li class="list-group-item" th:each="question : ${questionList}">
+            <a th:href="@{|/question/detail/${question.id}|}" th:text="${question.subject}"></a>
+            <span class="text-muted small ms-2" th:text="${#temporals.format(question.createDate, 'yyyy-MM-dd HH:mm')}"></span>
+        </li>
+    </ul>
+
+    <!-- 작성한 답변 -->
+    <h6 class="border-bottom pb-2">작성한 답변 (<span th:text="${#lists.size(answerList)}"></span>)</h6>
+    <ul class="list-group mb-3">
+        <li class="list-group-item" th:each="answer : ${answerList}">
+            <a th:href="@{|/question/detail/${answer.question.id}|}" th:text="${answer.content}"></a>
+            <span class="text-muted small ms-2" th:text="${#temporals.format(answer.createDate, 'yyyy-MM-dd HH:mm')}"></span>
+        </li>
+    </ul>
+
+    <!-- 작성한 댓글 -->
+    <h6 class="border-bottom pb-2">작성한 댓글 (<span th:text="${#lists.size(commentList)}"></span>)</h6>
+    <ul class="list-group mb-3">
+        <li class="list-group-item" th:each="comment : ${commentList}">
+            <span th:text="${comment.content}"></span>
+            <span class="text-muted small ms-2" th:text="${#temporals.format(comment.createDate, 'yyyy-MM-dd HH:mm')}"></span>
+        </li>
+    </ul>
+</div>
+</html>

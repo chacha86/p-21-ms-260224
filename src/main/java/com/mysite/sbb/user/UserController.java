@@ -10,6 +10,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.security.Principal;
+import java.util.Map;
 
 @RequiredArgsConstructor
 @Controller
@@ -106,5 +108,13 @@ public class UserController {
             redirectAttributes.addFlashAttribute("msg", "현재 비밀번호가 일치하지 않습니다.");
             return "redirect:/user/change-password";
         }
+    }
+
+    @PreAuthorize("isAuthenticated()")
+    @GetMapping("/profile")
+    public String profile(Model model, Principal principal) {
+        Map<String, Object> profile = userService.getProfile(principal.getName());
+        model.addAllAttributes(profile);
+        return "profile";
     }
 }
