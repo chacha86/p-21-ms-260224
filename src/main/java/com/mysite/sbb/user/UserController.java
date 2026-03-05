@@ -110,9 +110,11 @@ public class UserController {
         }
     }
 
-    @PreAuthorize("isAuthenticated()")
+    //@PreAuthorize("isAuthenticated()")
     @GetMapping("/profile")
     public String profile(Model model, Principal principal) {
+        System.out.println("########## principal: " + principal);
+        System.out.println("########## getName: " + principal.getName());
         Map<String, Object> profile = userService.getProfile(principal.getName());
         model.addAllAttributes(profile);
         return "profile";
