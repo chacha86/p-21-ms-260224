@@ -28,11 +28,11 @@
                 </a>
                 <a th:href="@{|/question/modify/${question.id}|}" class="btn btn-sm btn-outline-secondary"
                    sec:authorize="isAuthenticated()"
-                   th:if="${question.author != null and #authentication.getPrincipal().getUsername() == question.author.username}"
+                   th:if="${question.author != null and #authentication.getName() == question.author.username}"
                    th:text="수정"></a>
                 <a href="javascript:void(0);" th:data-uri="@{|/question/delete/${question.id}|}"
                    class="delete btn btn-sm btn-outline-secondary" sec:authorize="isAuthenticated()"
-                   th:if="${question.author != null and #authentication.getPrincipal().getUsername() == question.author.username}"
+                   th:if="${question.author != null and #authentication.getName() == question.author.username}"
                    th:text="삭제"></a>
             </div>
         </div>
@@ -46,10 +46,10 @@
             <span th:text="${#temporals.format(comment.createDate, 'yyyy-MM-dd HH:mm')}"></span>
             <a th:href="@{|/comment/modify/${comment.id}|}" class="btn btn-sm btn-outline-secondary py-0"
                sec:authorize="isAuthenticated()"
-               th:if="${comment.author != null and #authentication.getPrincipal().getUsername() == comment.author.username}">수정</a>
+               th:if="${comment.author != null and #authentication.getName() == comment.author.username}">수정</a>
             <a th:href="@{|/comment/delete/${comment.id}|}" class="btn btn-sm btn-outline-secondary py-0"
                sec:authorize="isAuthenticated()"
-               th:if="${comment.author != null and #authentication.getPrincipal().getUsername() == comment.author.username}">삭제</a>
+               th:if="${comment.author != null and #authentication.getName() == comment.author.username}">삭제</a>
         </span>
         </div>
         <!-- 질문 댓글 작성 -->
@@ -98,11 +98,11 @@
                 </a>
                 <a th:href="@{|/answer/modify/${answer.id}|}" class="btn btn-sm btn-outline-secondary"
                    sec:authorize="isAuthenticated()"
-                   th:if="${answer.author != null and #authentication.getPrincipal().getUsername() == answer.author.username}"
+                   th:if="${answer.author != null and #authentication.getName() == answer.author.username}"
                    th:text="수정"></a>
                 <a href="javascript:void(0);" th:data-uri="@{|/answer/delete/${answer.id}|}"
                    class="delete btn btn-sm btn-outline-secondary" sec:authorize="isAuthenticated()"
-                   th:if="${answer.author != null and #authentication.getPrincipal().getUsername() == answer.author.username}"
+                   th:if="${answer.author != null and #authentication.getName() == answer.author.username}"
                    th:text="삭제"></a>
             </div>
         </div>
@@ -115,10 +115,10 @@
             <span th:text="${#temporals.format(comment.createDate, 'yyyy-MM-dd HH:mm')}"></span>
             <a th:href="@{|/comment/modify/${comment.id}|}" class="btn btn-sm btn-outline-secondary py-0"
                sec:authorize="isAuthenticated()"
-               th:if="${comment.author != null and #authentication.getPrincipal().getUsername() == comment.author.username}">수정</a>
+               th:if="${comment.author != null and #authentication.getName() == comment.author.username}">수정</a>
             <a th:href="@{|/comment/delete/${comment.id}|}" class="btn btn-sm btn-outline-secondary py-0"
                sec:authorize="isAuthenticated()"
-               th:if="${comment.author != null and #authentication.getPrincipal().getUsername() == comment.author.username}">삭제</a>
+               th:if="${comment.author != null and #authentication.getName() == comment.author.username}">삭제</a>
         </span>
             </div>
             <!-- 답변 댓글 작성 -->
