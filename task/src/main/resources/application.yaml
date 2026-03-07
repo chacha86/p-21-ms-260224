@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: spring_Book_alone
+
+  profiles:
+    active: dev
+    #
+  output:
+    ansi:
+      enabled: always
+
+    # h2 console 설정 (datasource와 같은 레벨)
+  h2:
+    console:
+      enabled: true
+
+  # JPA 설정 (datasource와 같은 레벨)
+  jpa:
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        highlight_sql: true
+        use_sql_comments: true
+
+
+
+server:
+  port: 8070
+
+logging:
+  level:
+    org.hibernate.orm.jdbc.bind: TRACE
+    org.hibernate.orm.jdbc.extract: TRACE
