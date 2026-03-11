@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: 21-ms-260224
+
+  datasource:
+    url: jdbc:h2:./local_db;MODE=MySQL;
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true

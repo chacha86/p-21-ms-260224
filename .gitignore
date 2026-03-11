@@ -35,3 +35,7 @@ out/
 
 ### VS Code ###
 .vscode/
+
+### CUSTON ###
+local_db.mv.db
+local_db.trace.db
