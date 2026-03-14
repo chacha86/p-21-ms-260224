@@ -8,12 +8,16 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
 @Getter
+@Setter
+@NoArgsConstructor
 public class Question {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -29,4 +33,10 @@ public class Question {
     private List<Answer> answerList;
 
     private LocalDateTime createDate;
+
+    public Question(String subject, String content, LocalDateTime createDate) {
+        this.subject = subject;
+        this.content = content;
+        this.createDate = createDate;
+    }
 }
