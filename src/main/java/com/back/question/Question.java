@@ -1,5 +1,6 @@
-package com.back;
+package com.back.question;
 
+import com.back.answer.Answer;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

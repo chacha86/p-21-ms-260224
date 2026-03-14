@@ -1,5 +1,9 @@
 package com.back;
 
+import com.back.answer.Answer;
+import com.back.answer.AnswerRepository;
+import com.back.question.Question;
+import com.back.question.QuestionRepository;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
