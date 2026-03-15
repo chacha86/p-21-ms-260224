@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>목록</title>
 </head>
 <body>
     <table>
@@ -14,7 +14,7 @@
         </thead>
         <tbody>
             <tr th:each="question : ${questionList}">
-                <td><a th:href="@{/question/{id}(id=${question.id})}" th:text="${question.subject}"></a></td>
+                <td><a th:href="@{/question/detail/{id}(id=${question.id})}" th:text="${question.subject}"></a></td>
                 <td >[[${question.createDate}]]</td>
             </tr>
         </tbody>
