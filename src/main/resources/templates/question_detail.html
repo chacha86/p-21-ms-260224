@@ -5,12 +5,13 @@
     <title>상세조회</title>
 </head>
 <body>
+    <link rel="stylesheet" type="text/css" th:href="@{/style.css}">
     <h2 th:text="${question.subject}"></h2>
     <h3 th:text="${question.content}"></h3>
     <hr>
     <h2>✨ 답변</h2>
     <form th:action="@{/answer/create/{id}(id=${question.id})}" method="POST">
-        <textarea name="content" id="content" rows="15"  cols="30" placeholder="답변 내용을 입력하세요"></textarea>
+        <textarea name="content" id="content" rows="15" placeholder="답변 내용을 입력하세요"></textarea>
         <input type="submit" value="답변 등록">
     </form>
     <h3 th:text="${question.answerList.size()} + '개의 답변이 있습니다.'"></h3>
