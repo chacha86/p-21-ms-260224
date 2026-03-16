@@ -14,8 +14,9 @@
         </div>
 
         <h4>✨ 답변</h4>
-        <form th:action="@{/answer/create/{id}(id=${question.id})}" method="POST" class="my-3">
-            <textarea name="content" id="content" rows="10" class="form-control" placeholder="답변 내용을 입력하세요"></textarea>
+        <form th:action="@{/answer/create/{id}(id=${question.id})}" th:object="${answerForm}" method="POST" class="my-3">
+            <div th:replace="~{form_errors :: formErrorsFragment}"></div>
+            <textarea th:field="*{content}" rows="10" class="form-control" placeholder="답변 내용을 입력하세요"></textarea>
             <input type="submit" class="btn btn-primary my-2" value="답변 등록">
         </form>
 
